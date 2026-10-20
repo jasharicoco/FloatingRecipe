@@ -7,8 +7,12 @@ import {
   createSessionToken,
   hashPassword,
   hashSessionToken,
+  hashPasswordResetToken,
+  PASSWORD_RESET_LIFETIME_SECONDS,
   validateLogin,
   validateRegistration,
+  validatePasswordResetRequest,
+  validatePasswordReset,
   verifyPassword,
 } from './lib/auth.js';
 import {
@@ -18,16 +22,23 @@ import {
 } from './lib/database.js';
 import { loadConfig } from './lib/config.js';
 import { FixedWindowRateLimiter, RateLimitError } from './lib/rate-limit.js';
+import { ImageValidationError } from './lib/images.js';
+import { createMailer } from './lib/mailer.js';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const config = loadConfig(root);
 const publicDirectory = join(root, 'public');
 const store = createRecipeStore(config.databasePath, join(root, 'migrations'));
+const mailer = createMailer(config.smtp, config.isProduction);
 const sessionCookieName = 'recipe_session';
 const registrationLimiter = new FixedWindowRateLimiter({ maximum: 5, windowMs: 60 * 60 * 1000 });
 const loginAddressLimiter = new FixedWindowRateLimiter({ maximum: 30, windowMs: 15 * 60 * 1000 });
 const loginAccountLimiter = new FixedWindowRateLimiter({ maximum: 10, windowMs: 15 * 60 * 1000 });
 const recipeWriteLimiter = new FixedWindowRateLimiter({ maximum: 120, windowMs: 15 * 60 * 1000 });
+const resetRequestLimiter = new FixedWindowRateLimiter({ maximum: 5, windowMs: 15 * 60 * 1000 });
+const resetEmailLimiter = new FixedWindowRateLimiter({ maximum: 3, windowMs: 30 * 60 * 1000 });
+const resetAttemptLimiter = new FixedWindowRateLimiter({ maximum: 10, windowMs: 15 * 60 * 1000 });
+const resetRequestMessage = 'Om adressen är kopplad till ett konto får du ett mejl med en återställningslänk. Kontrollera även skräpposten.';
 
 store.deleteExpiredSessions();
 
@@ -102,12 +113,12 @@ function startSession(response, user, status = 200) {
   sendJson(response, status, { user }, { 'Set-Cookie': sessionCookie(token) });
 }
 
-async function readJson(request) {
+async function readJson(request, maximumBytes = 100_000) {
   const chunks = [];
   let size = 0;
   for await (const chunk of request) {
     size += chunk.length;
-    if (size > 100_000) throw new RecipeValidationError('Förfrågan är för stor.');
+    if (size > maximumBytes) throw new RecipeValidationError('Förfrågan är för stor.');
     chunks.push(chunk);
   }
 
@@ -138,6 +149,59 @@ async function handleAuth(request, response, url) {
   }
 
   assertSameOrigin(request);
+
+  if (request.method === 'POST' && url.pathname === '/api/auth/forgot-password') {
+    resetRequestLimiter.consume(clientAddress(request));
+    const email = validatePasswordResetRequest(await readJson(request));
+    if (!mailer.enabled) {
+      sendJson(response, 503, { message: 'Lösenordsåterställning är inte aktiverad. Kontakta den som driver sidan.' });
+      return true;
+    }
+    // Account throttling has the same response for registered and unknown addresses.
+    try {
+      resetEmailLimiter.consume(hashPasswordResetToken(email));
+    } catch (error) {
+      if (!(error instanceof RateLimitError)) throw error;
+      sendJson(response, 200, { message: resetRequestMessage });
+      return true;
+    }
+    const user = store.findUserForLogin(email);
+    if (user) {
+      const token = createSessionToken();
+      const tokenHash = hashPasswordResetToken(token);
+      store.createPasswordReset(tokenHash, user.id,
+        new Date(Date.now() + PASSWORD_RESET_LIFETIME_SECONDS * 1000).toISOString());
+      const resetUrl = new URL('/reset-password', config.appBaseUrl);
+      resetUrl.hash = `token=${token}`;
+      // Send in the background so SMTP timing cannot reveal whether an account exists.
+      mailer.sendPasswordReset({
+        to: user.email,
+        resetUrl: resetUrl.href,
+        expiresInMinutes: PASSWORD_RESET_LIFETIME_SECONDS / 60,
+      }).catch(() => {
+        store.deletePasswordReset(tokenHash);
+        console.error('Password reset email delivery failed. Check the server SMTP configuration.');
+      });
+    }
+    sendJson(response, 200, { message: resetRequestMessage });
+    return true;
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/auth/reset-password') {
+    resetAttemptLimiter.consume(clientAddress(request));
+    const { token, password } = validatePasswordReset(await readJson(request));
+    const tokenHash = hashPasswordResetToken(token);
+    if (!store.getPasswordReset(tokenHash)) {
+      throw new AuthValidationError('Återställningslänken är ogiltig eller har gått ut. Begär en ny länk.');
+    }
+    const passwordHash = await hashPassword(password);
+    if (!store.resetPassword(tokenHash, passwordHash)) {
+      throw new AuthValidationError('Återställningslänken är ogiltig eller har gått ut. Begär en ny länk.');
+    }
+    sendJson(response, 200, { message: 'Lösenordet har ändrats. Logga in med ditt nya lösenord.' },
+      { 'Set-Cookie': sessionCookie('', 0) });
+    return true;
+  }
 
   if (request.method === 'POST' && url.pathname === '/api/auth/register') {
     const { name, email, password } = validateRegistration(await readJson(request));
@@ -183,7 +247,7 @@ async function handleAuth(request, response, url) {
 }
 
 async function handleApi(request, response, url) {
-  const match = url.pathname.match(/^\/api\/recipes(?:\/([^/]+))?$/);
+  const match = url.pathname.match(/^\/api\/recipes(?:\/([^/]+)(\/image)?)?$/);
   if (!match) return false;
 
   const id = match[1] ? decodeURIComponent(match[1]) : null;
@@ -194,6 +258,32 @@ async function handleApi(request, response, url) {
   }
   if (!['GET', 'HEAD'].includes(request.method)) assertSameOrigin(request);
   if (!['GET', 'HEAD'].includes(request.method)) recipeWriteLimiter.consume(user.id);
+
+  if (match[2]) {
+    if (!['GET', 'HEAD'].includes(request.method)) {
+      sendJson(response, 405, { message: 'Metoden stöds inte.' });
+      return true;
+    }
+    const image = store.getImage(id, user.id);
+    if (!image) {
+      sendJson(response, 404, { message: 'Bilden finns inte.' });
+      return true;
+    }
+    const headers = {
+      'Content-Type': 'image/jpeg',
+      'Cache-Control': 'private, no-cache',
+      'X-Content-Type-Options': 'nosniff',
+      'ETag': `"${image.version}"`,
+      'Vary': 'Cookie',
+    };
+    if (request.headers['if-none-match'] === headers.ETag) {
+      response.writeHead(304, headers).end();
+      return true;
+    }
+    response.writeHead(200, { ...headers, 'Content-Length': image.data.length });
+    response.end(request.method === 'HEAD' ? undefined : image.data);
+    return true;
+  }
 
   if (request.method === 'GET' && !id) {
     sendJson(response, 200, store.list(user.id));
@@ -211,11 +301,11 @@ async function handleApi(request, response, url) {
       });
       return true;
     }
-    sendJson(response, 201, store.create(await readJson(request), user.id));
+    sendJson(response, 201, store.create(await readJson(request, 1_000_000), user.id));
     return true;
   }
   if (request.method === 'PUT' && id) {
-    const recipe = store.update(id, await readJson(request), user.id);
+    const recipe = store.update(id, await readJson(request, 1_000_000), user.id);
     sendJson(response, recipe ? 200 : 404, recipe || { message: 'Receptet finns inte.' });
     return true;
   }
@@ -259,9 +349,10 @@ const server = createServer(async (request, response) => {
       sendJson(response, 405, { message: 'Metoden stöds inte.' });
       return;
     }
-    serveStatic(response, url.pathname);
+    serveStatic(response, url.pathname === '/reset-password' ? '/' : url.pathname);
   } catch (error) {
-    if (error instanceof RecipeValidationError || error instanceof AuthValidationError) {
+    if (error instanceof RecipeValidationError || error instanceof AuthValidationError
+      || error instanceof ImageValidationError) {
       sendJson(response, 400, { message: error.message });
       return;
     }

@@ -5,7 +5,7 @@ node_modules/
 .DS_Store
 *.log
 
-# Lokal konfiguration och hemligheter
+# Local configuration and secrets
 .env
 .env.*
 !.env.example

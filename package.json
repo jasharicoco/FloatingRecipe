@@ -4,15 +4,19 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "A small personal recipe collection with floating recipe notes.",
+  "description": "A private recipe collection with free-form notes, optional photos, and instant search.",
   "scripts": {
     "dev": "node --watch server.js",
     "start": "node server.js",
     "test": "node --test",
-    "lint": "node --check server.js && node --check lib/auth.js && node --check lib/config.js && node --check lib/database.js && node --check lib/rate-limit.js && node --check public/app.js",
+    "smtp:verify": "node scripts/verify-smtp.js",
+    "lint": "node --check server.js && node --check lib/auth.js && node --check lib/config.js && node --check lib/database.js && node --check lib/images.js && node --check lib/mailer.js && node --check lib/rate-limit.js && node --check scripts/verify-smtp.js && node --check public/app.js",
     "build": "npm run lint"
   },
   "engines": {
-    "node": ">=22.5"
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "nodemailer": "^10.1.7"
   }
 }

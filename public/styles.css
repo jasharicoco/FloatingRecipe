@@ -113,8 +113,7 @@ input[type='radio'] {
 }
 
 .landing-login-button:hover,
-.landing-footer button:hover,
-.auth-back:hover {
+.landing-footer button:hover {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -240,23 +239,16 @@ input[type='radio'] {
   cursor: pointer;
 }
 
-.preview-card h3 {
-  margin: 0 0 16px;
-  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
-  font-size: 1rem;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
+.preview-interaction-hint {
+  max-width: 540px;
+  margin: 14px auto 0;
+  color: var(--muted-ink);
+  font-size: 0.92rem;
+  line-height: 1.5;
 }
 
-.preview-card p {
-  display: -webkit-box;
-  margin: 0;
-  overflow: hidden;
-  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
-  font-size: 0.84rem;
-  line-height: 1.58;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
+.preview-hint-hover {
+  display: none;
 }
 
 .preview-one { top: 42px; left: 3.5%; --preview-width: 222px; --preview-height: 208px; }
@@ -341,9 +333,28 @@ input[type='radio'] {
 
 .auth-back {
   position: absolute;
-  top: 19px;
-  left: 24px;
-  padding: 5px;
+  top: 12px;
+  left: 20px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  place-items: center;
+}
+
+.auth-back:hover {
+  background: rgba(61, 53, 45, 0.08);
+  color: var(--ink);
+}
+
+.auth-back svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
 }
 
 .auth-stamp {
@@ -409,6 +420,33 @@ input[type='radio'] {
 
 .auth-form .field-group {
   margin-bottom: 18px;
+}
+
+.auth-form-title {
+  margin: 0 0 22px;
+  font-family: ui-monospace, monospace;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.auth-text-action {
+  display: block;
+  margin: 20px auto 0;
+  text-align: center;
+}
+
+.auth-message {
+  margin: 0 0 20px;
+  color: var(--ink);
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.reset-password-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .floating-field {
@@ -732,8 +770,14 @@ input[type='radio'] {
   filter: saturate(1.04);
 }
 
-.recipe-card h2 {
+.recipe-card h2,
+.recipe-card h3 {
   margin: 0 0 17px;
+}
+
+.recipe-card h2,
+.recipe-card h3,
+.recipe-card .card-photo-title {
   font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   font-size: clamp(1rem, 1.3vw, 1.17rem);
   font-weight: 700;
@@ -753,6 +797,55 @@ input[type='radio'] {
   white-space: pre-wrap;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 5;
+}
+
+.card-photo {
+  position: absolute;
+  inset: 11px;
+  overflow: hidden;
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-photo-title {
+  position: absolute;
+  right: 11px;
+  bottom: 12px;
+  left: 11px;
+  padding: 10px 12px;
+  border: 1px solid rgba(73, 60, 44, 0.12);
+  border-radius: 2px;
+  background-color: var(--card-color);
+  background-image: url('/paper-noise.svg');
+  box-shadow: 0 2px 8px rgba(36, 30, 23, 0.14);
+}
+
+.recipe-card.has-image:focus-visible .card-photo {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .preview-hint-hover {
+    display: inline;
+  }
+
+  .preview-hint-touch {
+    display: none;
+  }
+
+  .card-shell:hover .recipe-card.has-image .card-photo,
+  .preview-shell:hover .recipe-card.has-image .card-photo {
+    opacity: 1;
+  }
 }
 
 .color-butter { --card-color: var(--butter); }
@@ -904,6 +997,130 @@ input[type='radio'] {
   overflow-wrap: anywhere;
 }
 
+.detail-heading {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: 18px;
+  margin: 0 0 28px;
+}
+
+.detail-heading h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding-right: 22px;
+}
+
+.detail-image-button {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.detail-image {
+  display: block;
+  width: 88px;
+  height: 76px;
+  border: 4px solid rgba(255, 255, 255, 0.7);
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(60, 48, 32, 0.1);
+}
+
+html:has(.image-dialog[open]) {
+  overflow: hidden;
+}
+
+.image-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: max(72px, calc(env(safe-area-inset-top) + 56px)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: #fffdf8;
+  overscroll-behavior: contain;
+}
+
+.image-dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-dialog::backdrop {
+  background: rgba(25, 24, 23, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+.image-dialog-photo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.image-dialog-close {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  place-items: center;
+}
+
+.image-dialog-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.image-dialog-close:focus-visible {
+  outline-color: #fffdf8;
+}
+
+.photo-credits-intro,
+.photo-credits-list {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.photo-credits-list {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-credits-list strong,
+.photo-credits-list span {
+  display: block;
+}
+
+.photo-credits-list a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
 .detail-dialog .dialog-paper {
   display: flex;
   flex-direction: column;
@@ -967,7 +1184,8 @@ input[type='radio'] {
   margin: 0 0 24px;
 }
 
-.color-picker legend {
+.color-picker legend,
+.image-picker legend {
   display: block;
   margin-bottom: 8px;
   font-family: ui-monospace, monospace;
@@ -1046,6 +1264,58 @@ input[type='radio'] {
   font-size: 0.78rem;
 }
 
+.image-picker {
+  min-width: 0;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+.optional-label {
+  margin-left: 7px;
+  color: var(--muted-ink);
+  font-size: 0.74rem;
+  font-weight: 400;
+}
+
+.image-picker-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.image-preview {
+  flex: 0 0 auto;
+  width: 100px;
+  height: 100px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.5);
+  object-fit: contain;
+}
+
+.image-picker-controls {
+  min-width: 0;
+}
+
+.image-picker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.image-remove {
+  color: #7c433d;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .color-picker {
   padding: 0;
   border: 0;
@@ -1112,6 +1382,50 @@ input[type='radio'] {
   color: #8a4038;
   font-family: ui-monospace, monospace;
   font-size: 0.83rem;
+}
+
+.validation-anchor {
+  position: relative;
+}
+
+.field-error-popover {
+  position: absolute;
+  z-index: 30;
+  bottom: calc(100% + 10px);
+  left: 0;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(138, 64, 56, 0.3);
+  border-radius: 4px;
+  background: var(--paper);
+  color: #8a4038;
+  box-shadow: 0 5px 16px rgba(60, 48, 32, 0.13);
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.field-error-popover::after {
+  position: absolute;
+  bottom: -5px;
+  left: 18px;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid rgba(138, 64, 56, 0.3);
+  border-bottom: 1px solid rgba(138, 64, 56, 0.3);
+  background: var(--paper);
+  content: '';
+  transform: rotate(45deg);
+}
+
+.field-group input[aria-invalid='true'],
+.field-group textarea[aria-invalid='true'] {
+  border-color: #8a4038;
+  box-shadow: 0 0 0 3px rgba(138, 64, 56, 0.1);
 }
 
 .confirm-dialog {
@@ -1304,7 +1618,9 @@ input[type='radio'] {
     padding: 32px 31px;
   }
 
-  .recipe-card h2 {
+  .recipe-card h2,
+  .recipe-card h3,
+  .recipe-card .card-photo-title {
     font-size: 1.05rem;
   }
 
@@ -1321,6 +1637,19 @@ input[type='radio'] {
 
   .dialog-paper {
     padding: 34px 24px 26px;
+  }
+
+  .detail-heading {
+    gap: 10px;
+  }
+
+  .detail-image {
+    width: 68px;
+    height: 64px;
+  }
+
+  .image-picker-body {
+    flex-wrap: wrap;
   }
 
   .dialog-actions {

@@ -6,6 +6,9 @@ import {
   hashPassword,
   hashSessionToken,
   validateRegistration,
+  validatePasswordResetRequest,
+  validatePasswordReset,
+  hashPasswordResetToken,
   verifyPassword,
 } from '../lib/auth.js';
 
@@ -16,6 +19,19 @@ test('hashes and verifies passwords without storing plaintext', async () => {
   assert.equal(hash.includes(password), false);
   assert.equal(await verifyPassword(password, hash), true);
   assert.equal(await verifyPassword('wrong password', hash), false);
+});
+
+test('validates reset requests and requires a matching new password and a random-token shape', () => {
+  assert.equal(validatePasswordResetRequest({ email: '  ADA@Example.COM ' }), 'ada@example.com');
+  assert.throws(() => validatePasswordResetRequest({ email: 'not-an-address' }), AuthValidationError);
+  const token = createSessionToken();
+  assert.deepEqual(validatePasswordReset({ token, password: 'new-password', confirmPassword: 'new-password' }),
+    { token, password: 'new-password' });
+  assert.throws(() => validatePasswordReset({ token: 'bad', password: 'new-password', confirmPassword: 'new-password' }), AuthValidationError);
+  assert.throws(() => validatePasswordReset({ token, password: 'short', confirmPassword: 'short' }), AuthValidationError);
+  assert.throws(() => validatePasswordReset({ token, password: 'new-password', confirmPassword: 'different' }), /matchar inte/);
+  assert.equal(hashPasswordResetToken(token).length, 64);
+  assert.notEqual(hashPasswordResetToken(token), hashSessionToken(token));
 });
 
 test('normalizes registration data and requires a stronger password', () => {

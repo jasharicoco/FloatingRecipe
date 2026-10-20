@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f0e7">
-    <meta name="description" content="Spara dina recept som personliga, sökbara receptlappar.">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Spara recept som fri text med en valfri bild. Hitta dina recept med en snabb sökning.">
     <meta property="og:locale" content="sv_SE">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Mina receptlappar">
     <meta property="og:title" content="Mina receptlappar">
-    <meta property="og:description" content="Spara recept som fri text och hitta tillbaka med en snabb sökning.">
+    <meta property="og:description" content="Spara recept som fri text med en valfri bild. Hitta dina recept med en snabb sökning.">
     <meta property="og:image" content="/share-preview.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
@@ -18,7 +19,7 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Mina receptlappar">
-    <meta name="twitter:description" content="Spara recept som fri text och hitta tillbaka med en snabb sökning.">
+    <meta name="twitter:description" content="Spara recept som fri text med en valfri bild. Hitta dina recept med en snabb sökning.">
     <meta name="twitter:image" content="/share-preview.jpg">
     <meta name="twitter:image:alt" content="Mina receptlappar – en personlig och sökbar receptsamling.">
     <title>Mina receptlappar</title>
@@ -39,17 +40,18 @@
         <div class="landing-mark" aria-hidden="true">R</div>
         <p class="eyebrow">En plats för det du lagar</p>
         <h1>Mina recept,<br>precis som jag skrev dem.</h1>
-        <p class="landing-lead">Spara recept som fri text. Hitta tillbaka genom att söka på en ingrediens, en rätt eller ett ord du minns.</p>
+        <p class="landing-lead">Spara dina recept som fri text, med en bild om du vill. Sök på en ingrediens, en rätt eller ett ord du minns.</p>
         <div class="landing-hero-actions">
           <button class="paper-button primary landing-primary-action" type="button" data-auth-mode="register">Skapa min receptsamling</button>
-          <span>Helt gratis</span>
+          <span>Öppen källkod</span>
         </div>
       </header>
 
       <section class="landing-preview" aria-labelledby="preview-title">
         <div class="landing-preview-heading">
-          <p class="eyebrow">Så här känns det där inne</p>
+          <p class="eyebrow">Prova utan konto</p>
           <h2 id="preview-title">Prova att söka bland lapparna</h2>
+          <p class="preview-interaction-hint"><span class="preview-hint-hover">För musen över en lapp för att se bilden. Klicka för att öppna receptet.</span><span class="preview-hint-touch">Tryck på en lapp för att se hela receptet och bilden.</span></p>
         </div>
 
         <div class="search-area landing-search-area">
@@ -66,82 +68,87 @@
               <span aria-hidden="true">×</span>
             </button>
           </div>
-          <p id="preview-status" class="result-status" role="status" aria-live="polite">8 receptlappar i förhandsvisningen</p>
+          <p id="preview-status" class="result-status" role="status" aria-live="polite">8 exempelrecept</p>
         </div>
 
         <div id="landing-preview-field" class="landing-preview-field" aria-label="Exempel på receptlappar">
-          <div class="preview-shell preview-one" data-preview-search="krämig kycklingpasta kyckling pasta vitlök grädde parmesan">
-            <button class="recipe-card preview-card color-apricot" type="button" data-preview-recipe="chicken-pasta" aria-label="Öppna exempelreceptet Krämig kycklingpasta">
-              <h3>Krämig kycklingpasta</h3>
-              <p>kyckling, pasta, vitlök, grädde, parmesan, salt, peppar</p>
+          <div class="preview-shell preview-one">
+            <button class="recipe-card preview-card color-apricot" type="button" data-preview-recipe="chicken-pasta">
+              <h3></h3>
+              <p></p>
             </button>
           </div>
-          <div class="preview-shell preview-two" data-preview-search="vitlökspasta spaghetti vitlök olivolja chili persilja parmesan">
-            <button class="recipe-card preview-card color-sage" type="button" data-preview-recipe="garlic-pasta" aria-label="Öppna exempelreceptet Vitlökspasta">
-              <h3>Vitlökspasta</h3>
-              <p>spaghetti, mycket vitlök, olivolja, chili flakes, persilja</p>
+          <div class="preview-shell preview-two">
+            <button class="recipe-card preview-card color-sage" type="button" data-preview-recipe="garlic-pasta">
+              <h3></h3>
+              <p></p>
             </button>
           </div>
-          <div class="preview-shell preview-three" data-preview-search="tomatsoppa tomat lök vitlök buljong grädde">
-            <button class="recipe-card preview-card color-blush" type="button" data-preview-recipe="tomato-soup" aria-label="Öppna exempelreceptet Tomatsoppa">
-              <h3>Tomatsoppa</h3>
-              <p>krossade tomater, lök, vitlök, buljong, grädde, peppar</p>
+          <div class="preview-shell preview-three">
+            <button class="recipe-card preview-card color-blush" type="button" data-preview-recipe="tomato-soup">
+              <h3></h3>
+              <p></p>
             </button>
           </div>
-          <div class="preview-shell preview-four" data-preview-search="ugnsbakad lax citron dill potatis crème fraîche">
-            <button class="recipe-card preview-card color-sky" type="button" data-preview-recipe="baked-salmon" aria-label="Öppna exempelreceptet Ugnsbakad lax">
-              <h3>Ugnsbakad lax</h3>
-              <p>laxfilé, citron, dill, potatis, crème fraîche, salt</p>
+          <div class="preview-shell preview-four">
+            <button class="recipe-card preview-card color-sky" type="button" data-preview-recipe="baked-salmon">
+              <h3></h3>
+              <p></p>
             </button>
           </div>
-          <div class="preview-shell preview-five" data-preview-search="pannkakor ägg mjölk vetemjöl smör">
-            <button class="recipe-card preview-card color-lilac" type="button" data-preview-recipe="pancakes" aria-label="Öppna exempelreceptet Pannkakor">
-              <h3>Pannkakor</h3>
-              <p>ägg, mjölk, vetemjöl, salt, smör till stekning</p>
+          <div class="preview-shell preview-five">
+            <button class="recipe-card preview-card color-lilac" type="button" data-preview-recipe="pancakes">
+              <h3></h3>
+              <p></p>
             </button>
           </div>
-          <div class="preview-shell preview-six" data-preview-search="currygryta kyckling curry paprika lök kokosmjölk ris">
-            <button class="recipe-card preview-card color-butter" type="button" data-preview-recipe="chicken-curry" aria-label="Öppna exempelreceptet Currygryta">
-              <h3>Currygryta</h3>
-              <p>kyckling, curry, paprika, lök, kokosmjölk, ris</p>
+          <div class="preview-shell preview-six">
+            <button class="recipe-card preview-card color-butter" type="button" data-preview-recipe="chicken-curry">
+              <h3></h3>
+              <p></p>
             </button>
           </div>
-          <div class="preview-shell preview-seven" data-preview-search="äppelpaj äpplen kanel socker smör havregryn vaniljsås glass">
-            <button class="recipe-card preview-card color-sky" type="button" data-preview-recipe="apple-pie" aria-label="Öppna exempelreceptet Äppelpaj">
-              <h3>Äppelpaj</h3>
-              <p>äpplen, kanel, socker, smör, havregryn, vaniljsås</p>
+          <div class="preview-shell preview-seven">
+            <button class="recipe-card preview-card color-sky" type="button" data-preview-recipe="apple-pie">
+              <h3></h3>
+              <p></p>
             </button>
           </div>
-          <div class="preview-shell preview-eight" data-preview-search="fried rice ris ägg salladslök ärtor soja rester">
-            <button class="recipe-card preview-card color-linen" type="button" data-preview-recipe="fried-rice" aria-label="Öppna exempelreceptet Fried rice">
-              <h3>Fried rice</h3>
-              <p>kokt ris, ägg, salladslök, ärtor, soja, valfria rester</p>
+          <div class="preview-shell preview-eight">
+            <button class="recipe-card preview-card color-linen" type="button" data-preview-recipe="fried-rice">
+              <h3></h3>
+              <p></p>
             </button>
           </div>
-          <p id="preview-empty" class="preview-empty" hidden>Ingen lapp matchar ännu. Prova ett annat ord.</p>
+          <p id="preview-empty" class="preview-empty" hidden>Inga recept matchar din sökning. Prova ett annat ord.</p>
         </div>
       </section>
 
       <section class="landing-promise" aria-labelledby="promise-title">
         <p class="eyebrow">Bara det viktigaste</p>
-        <h2 id="promise-title">Ingen ingrediensdatabas.<br>Inga krångliga fält.</h2>
-        <p>Skriv namnet. Klistra in receptet. Välj en färg. Resten får vara precis så personligt och lite stökigt som ett bra receptarkiv ska vara. <br> Det viktiga är att du hittar dina recept.</p>
+        <h2 id="promise-title">Dina recept,<br>på ditt sätt.</h2>
+        <p>Skriv eller klistra in receptet, välj en färg och lägg till en bild om du vill. Med ett konto får du en privat samling som du kan söka i och redigera när du vill.</p>
         <button class="paper-button primary" type="button" data-auth-mode="register">Börja samla recept</button>
       </section>
 
       <footer class="landing-footer">
         <span>Mina receptlappar</span>
+        <button id="show-photo-credits" type="button" aria-haspopup="dialog" aria-controls="photo-credits-dialog">Bildkällor</button>
         <button type="button" data-auth-mode="login">Logga in</button>
       </footer>
     </main>
 
     <section id="auth-view" class="auth-view" aria-labelledby="auth-title" hidden>
       <div class="auth-card">
-        <button id="auth-back" class="auth-back" type="button">← Till startsidan</button>
+        <button id="auth-back" class="auth-back" type="button" aria-label="Till startsidan" title="Till startsidan">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="m12 5-7 7 7 7M5 12h14"></path>
+          </svg>
+        </button>
         <div class="auth-stamp" aria-hidden="true">R</div>
         <p class="eyebrow">Din personliga samling</p>
         <h1 id="auth-title">Mina receptlappar</h1>
-        <p class="auth-intro">Spara recepten precis som du skriver dem och hitta tillbaka med några få bokstäver.</p>
+        <p class="auth-intro">Logga in eller skapa ett konto för att spara recept i din privata samling.</p>
 
         <div class="auth-switch" aria-label="Välj kontoåtgärd">
           <button id="show-login" class="auth-switch-button is-active" type="button" aria-pressed="true">Logga in</button>
@@ -173,6 +180,7 @@
           </div>
           <p id="login-error" class="form-error" role="alert" hidden></p>
           <button class="paper-button primary auth-submit" type="submit">Logga in</button>
+          <button id="show-forgot-password" class="text-button auth-text-action" type="button">Glömt lösenord?</button>
         </form>
 
         <form id="register-form" class="auth-form" novalidate hidden>
@@ -208,6 +216,64 @@
           <p id="register-error" class="form-error" role="alert" hidden></p>
           <button class="paper-button primary auth-submit" type="submit">Skapa konto</button>
         </form>
+
+        <form id="forgot-password-form" class="auth-form" novalidate hidden>
+          <h2 class="auth-form-title">Glömt lösenord?</h2>
+          <div class="field-group">
+            <div class="floating-field">
+              <input id="forgot-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+              <label for="forgot-email">E-post</label>
+            </div>
+          </div>
+          <p id="forgot-error" class="form-error" role="alert" hidden></p>
+          <p id="forgot-status" class="auth-message" role="status" hidden></p>
+          <button class="paper-button primary auth-submit" type="submit">Skicka återställningslänk</button>
+          <button class="text-button auth-text-action" type="button" data-auth-mode="login">Till inloggningen</button>
+        </form>
+
+        <form id="reset-password-form" class="auth-form" novalidate hidden>
+          <h2 class="auth-form-title">Välj nytt lösenord</h2>
+          <fieldset id="reset-password-fields" class="reset-password-fields">
+            <div class="field-group">
+              <div class="floating-field password-field">
+                <input id="reset-password" name="password" type="password" minlength="8" maxlength="256" autocomplete="new-password" aria-describedby="reset-password-hint" required>
+                <label for="reset-password">Nytt lösenord</label>
+                <button class="password-toggle" type="button" aria-controls="reset-password" aria-label="Visa lösenord" aria-pressed="false">
+                  <svg class="password-eye password-eye-open" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path>
+                    <circle cx="12" cy="12" r="2.7"></circle>
+                  </svg>
+                  <svg class="password-eye password-eye-closed" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 3l18 18"></path>
+                    <path d="M10.6 6.1A10.3 10.3 0 0 1 12 6c6 0 9.5 6 9.5 6a15 15 0 0 1-2.4 3.1M6.2 6.2C3.8 7.8 2.5 12 2.5 12s3.5 6 9.5 6c1.4 0 2.7-.3 3.8-.8"></path>
+                  </svg>
+                </button>
+              </div>
+              <p id="reset-password-hint" class="field-hint">Minst 8 tecken. Gamla inloggningar avslutas när du byter lösenord.</p>
+            </div>
+            <div class="field-group">
+              <div class="floating-field password-field">
+                <input id="reset-password-confirm" name="confirmPassword" type="password" minlength="8" maxlength="256" autocomplete="new-password" required>
+                <label for="reset-password-confirm">Bekräfta lösenordet</label>
+                <button class="password-toggle" type="button" aria-controls="reset-password-confirm" aria-label="Visa lösenord" aria-pressed="false">
+                  <svg class="password-eye password-eye-open" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5-6-9.5-6-9.5-6Z"></path>
+                    <circle cx="12" cy="12" r="2.7"></circle>
+                  </svg>
+                  <svg class="password-eye password-eye-closed" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 3l18 18"></path>
+                    <path d="M10.6 6.1A10.3 10.3 0 0 1 12 6c6 0 9.5 6 9.5 6a15 15 0 0 1-2.4 3.1M6.2 6.2C3.8 7.8 2.5 12 2.5 12s3.5 6 9.5 6c1.4 0 2.7-.3 3.8-.8"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <button class="paper-button primary auth-submit" type="submit">Spara nytt lösenord</button>
+          </fieldset>
+          <p id="reset-password-error" class="form-error" role="alert" hidden></p>
+          <p id="reset-password-status" class="auth-message" role="status" hidden></p>
+          <button id="request-new-reset" class="text-button auth-text-action" type="button" data-auth-mode="forgot">Begär en ny länk</button>
+          <button class="text-button auth-text-action" type="button" data-auth-mode="login">Till inloggningen</button>
+        </form>
       </div>
     </section>
 
@@ -241,7 +307,7 @@
       <section id="recipe-field" class="recipe-field" aria-label="Recept">
         <div id="empty-state" class="empty-state" hidden>
           <span class="empty-mark" aria-hidden="true">✦</span>
-          <p id="empty-message">Inga lappar matchar din sökning.</p>
+          <p id="empty-message">Inga recept matchar din sökning.</p>
           <button id="reset-search" class="text-button" type="button">Visa alla recept</button>
         </div>
       </section>
@@ -256,11 +322,36 @@
       <span aria-hidden="true">+</span>
     </button>
 
+    <dialog id="photo-credits-dialog" class="paper-dialog" aria-labelledby="photo-credits-title">
+      <div class="dialog-paper">
+        <button class="icon-button close-dialog" type="button" aria-label="Stäng bildkällorna" data-close="photo-credits-dialog">×</button>
+        <p class="eyebrow">Bilder i förhandsvisningen</p>
+        <h2 id="photo-credits-title">Bildkällor</h2>
+        <p class="photo-credits-intro">Bilderna till exempelrecepten används med licenserna nedan. De har förminskats och komprimerats, och beskärs på receptlapparna.</p>
+        <ul class="photo-credits-list">
+          <li><strong>Krämig kycklingpasta</strong><span><a href="https://unsplash.com/photos/grilled-chicken-pasta-fresh-salad-bread-and-wine-on-table-r5L6WGbTwUs" target="_blank" rel="noopener noreferrer">Arne Buss / Unsplash</a> · <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a></span></li>
+          <li><strong>Vitlökspasta</strong><span><a href="https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_e_olio.jpg" target="_blank" rel="noopener noreferrer">10Rosso / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></span></li>
+          <li><strong>Tomatsoppa</strong><span><a href="https://isorepublic.com/photo/bowls-tomato-soup/" target="_blank" rel="noopener noreferrer">Aline Ponce / ISO Republic</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></span></li>
+          <li><strong>Ugnsbakad lax</strong><span><a href="https://unsplash.com/photos/meat-dish-on-white-plate-ntwa3Dn7NnI" target="_blank" rel="noopener noreferrer">shche_ team / Unsplash</a> · <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a></span></li>
+          <li><strong>Pannkakor</strong><span><a href="https://commons.wikimedia.org/wiki/File:Swedish_pancake_with_blackberries_and_raspberies.jpg" target="_blank" rel="noopener noreferrer">Timo Tijhof / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></li>
+          <li><strong>Currygryta</strong><span><a href="https://commons.wikimedia.org/wiki/File:Chicken_Curry.JPG" target="_blank" rel="noopener noreferrer">Miansari66 / Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></span></li>
+          <li><strong>Äppelpaj</strong><span><a href="https://isorepublic.com/photo/apple-pie/" target="_blank" rel="noopener noreferrer">Annie Spratt / ISO Republic</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></span></li>
+          <li><strong>Fried rice</strong><span><a href="https://wordpress.org/photos/photo/43763995f6/" target="_blank" rel="noopener noreferrer">royjemee / WordPress Photo Directory</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></span></li>
+        </ul>
+        <div class="dialog-actions"><button class="paper-button primary" type="button" data-close="photo-credits-dialog">Stäng</button></div>
+      </div>
+    </dialog>
+
     <dialog id="detail-dialog" class="paper-dialog detail-dialog" aria-labelledby="detail-title">
       <div class="dialog-paper">
         <button class="icon-button close-dialog" type="button" aria-label="Stäng receptet" data-close="detail-dialog">×</button>
         <p id="detail-eyebrow" class="eyebrow">Receptlapp</p>
-        <h2 id="detail-title"></h2>
+        <div class="detail-heading">
+          <h2 id="detail-title"></h2>
+          <button id="open-detail-image" class="detail-image-button" type="button" aria-label="Visa hela bilden" aria-haspopup="dialog" aria-controls="image-dialog" title="Visa hela bilden" hidden>
+            <img id="detail-image" class="detail-image" alt="" hidden>
+          </button>
+        </div>
         <div id="detail-content" class="detail-content"></div>
         <div class="dialog-actions">
           <button id="edit-recipe" class="paper-button" type="button">Redigera</button>
@@ -268,6 +359,12 @@
           <button class="paper-button primary" type="button" data-close="detail-dialog">Stäng</button>
         </div>
       </div>
+    </dialog>
+
+    <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-dialog-title">
+      <h2 id="image-dialog-title" class="visually-hidden">Receptbild</h2>
+      <button class="image-dialog-close" type="button" aria-label="Stäng bilden" title="Stäng bilden (Esc)" data-close="image-dialog" autofocus>×</button>
+      <img id="full-image" class="image-dialog-photo" alt="">
     </dialog>
 
     <dialog id="form-dialog" class="paper-dialog form-dialog" aria-labelledby="form-title">
@@ -285,11 +382,27 @@
 
         <div class="field-group">
           <div class="floating-field floating-textarea">
-            <textarea id="recipe-content" name="content" rows="10"></textarea>
+            <textarea id="recipe-content" name="content" rows="10" maxlength="50000"></textarea>
             <label for="recipe-content">Receptets innehåll</label>
           </div>
           <p class="field-hint">Radbrytningar och tomma rader bevaras.</p>
         </div>
+
+        <fieldset class="image-picker">
+          <legend>Bild på rätten <span class="optional-label">Valfritt</span></legend>
+          <div class="image-picker-body">
+            <img id="recipe-image-preview" class="image-preview" alt="Förhandsvisning av receptets bild" hidden>
+            <div class="image-picker-controls">
+              <input id="recipe-image" type="file" accept="image/*" aria-label="Välj en bild på rätten" aria-describedby="image-hint" hidden>
+              <div class="image-picker-actions">
+                <button id="choose-image" class="paper-button" type="button" aria-describedby="image-hint">Lägg till bild</button>
+                <button id="remove-image" class="paper-button image-remove" type="button" hidden>Ta bort bild</button>
+              </div>
+              <p id="image-hint" class="field-hint" role="status">Högst 20 MB. Bilden förminskas vid behov och sparas som komprimerad JPG.</p>
+              <p id="image-error" class="form-error" role="alert" hidden></p>
+            </div>
+          </div>
+        </fieldset>
 
         <fieldset class="color-picker">
           <legend>Färg på lappen</legend>
