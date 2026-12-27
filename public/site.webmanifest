@@ -3,7 +3,7 @@
   "short_name": "Receptlappar",
   "lang": "sv",
   "start_url": "/",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#f5f0e7",
   "theme_color": "#f5f0e7",
   "icons": [
