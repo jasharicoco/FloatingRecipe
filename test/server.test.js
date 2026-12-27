@@ -54,6 +54,18 @@ test('recipe image API preserves existing recipes and enforces private image acc
     assert.equal(response.status, 201);
     return response.headers.get('set-cookie').split(';')[0];
   }
+  const page = await (await api('/')).text();
+  const manifest = await (await api('/site.webmanifest')).json();
+  const iconPaths = [
+    ...[...page.matchAll(/<link rel="(?:icon|apple-touch-icon|manifest)" href="([^"]+)"/g)].map((match) => match[1]),
+    ...manifest.icons.map((icon) => icon.src),
+  ];
+  assert.equal(iconPaths.length, 7);
+  for (const path of iconPaths) {
+    const asset = await api(path);
+    assert.equal(asset.status, 200, path);
+    assert.match(asset.headers.get('content-type'), /^(image\/|application\/manifest\+json)/, path);
+  }
   const ownerCookie = await register('owner@example.test');
   const otherCookie = await register('other@example.test');
   const input = { title: 'Existing recipe', content: '  Åäö\n\nPreserve this recipe.  ', color: 'butter' };
