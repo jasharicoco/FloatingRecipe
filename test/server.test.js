@@ -61,6 +61,8 @@ test('recipe image API preserves existing recipes and enforces private image acc
     ...manifest.icons.map((icon) => icon.src),
   ];
   assert.equal(iconPaths.length, 7);
+  // Chrome refuses to install the app when display is "browser".
+  assert.equal(manifest.display, 'standalone');
   for (const path of iconPaths) {
     const asset = await api(path);
     assert.equal(asset.status, 200, path);
